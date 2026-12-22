@@ -1,8 +1,8 @@
 Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-Documents in this repository (all Markdown files under conventions/, agents/,
+Documents in this repository (all Markdown files under shared/conventions/, shared/agents/,
 code_workflows/, manuscript_workflows/, review_workflows/, report_workflows/,
-knowledge_base/, and core/, plus README.md, CLAUDE.md, and DEPOSIT-PLAN.md)
+shared/knowledge_base/, and core/, plus README.md, AGENTS.md, and DEPOSIT-PLAN.md)
 are licensed under the Creative Commons Attribution 4.0 International
 licence. To view a copy of this licence, visit:
 

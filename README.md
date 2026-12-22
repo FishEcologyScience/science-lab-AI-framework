@@ -19,6 +19,9 @@
 
 ---
 
+> [!NOTE]
+> **FESL layout.** In this fork, every framework component lives under `shared/` (lab-wide, committed) with a mirrored, gitignored `personal/` tree for individual additions. AI instructions live in `AGENTS.md`; `CLAUDE.md` and `.github/copilot-instructions.md` only point to it. Folder trees further down this README reflect the upstream layout: read `agents/` as `shared/agents/`, and so on. See `personal/README.md` for how personal files are discovered and layered.
+
 ## Contents
 
 1. [What this is](#what-this-is)
@@ -94,7 +97,7 @@ The scientist configures the framework; the framework structures the LLM's work;
 
 The cycle runs at every scale: a single chat session (LLM proposes; scientist verifies; framework updates), a project (skills get refined as analyses surface gaps), and a career (the knowledge base compounds across projects). The framework's job is to make every loop more reliable than the last.
 
-Four hooks ship in v0.2: a git `pre-commit` hook that regenerates the dashboard whenever framework files are staged, two Claude Code `UserPromptSubmit` hooks (one routes prompts to always-load conventions, one enforces the `**Using:** ...` declaration on every response), and a Claude Code `Stop` hook that regenerates the dashboard at session end. See `hooks/README.md` for the full inventory and `hooks/install.sh` for one-step installation.
+Four hooks ship in v0.2: a git `pre-commit` hook that regenerates the dashboard whenever framework files are staged, two Claude Code `UserPromptSubmit` hooks (one routes prompts to always-load conventions, one enforces the `**Using:** ...` declaration on every response), and a Claude Code `Stop` hook that regenerates the dashboard at session end. See `shared/hooks/README.md` for the full inventory and `shared/hooks/install.sh` for one-step installation.
 
 ---
 
@@ -122,7 +125,7 @@ ln -sf ../../tools/git-hooks/pre-commit .git/hooks/pre-commit
 
 # 1d. (Optional, recommended) Install the Claude Code hooks: always-load convention
 #     routing, the "Using:" declaration, and session-end dashboard refresh.
-bash hooks/install.sh
+bash shared/hooks/install.sh
 # Then paste the printed JSON stanza into ~/.claude/settings.json under "hooks".
 
 # 2. Open the onboarding form in your browser
@@ -142,7 +145,7 @@ open setup/lab-onboarding.html
 
 Forking (rather than cloning the upstream directly) gives you a remote copy on GitHub under your account, which lets you commit your lab-specific customisations, share with collaborators, and contribute improvements back as pull requests. It also lets the maintainers see who is using the framework via GitHub's forks count.
 
-What you end up with: populated `conventions/voice.md`, `manuscript-format.md`, `code-format.md`, `figure-format.md`, `reply-format.md`, stubs for any domain-specialist agents you need, and a seeded knowledge base with your first three topics. If you prefer chat over a browser form, `setup/SKILL.md` runs the same interview directly in any LLM session.
+What you end up with: populated `shared/conventions/voice.md`, `manuscript-format.md`, `code-format.md`, `figure-format.md`, `reply-format.md`, stubs for any domain-specialist agents you need, and a seeded knowledge base with your first three topics. If you prefer chat over a browser form, `setup/SKILL.md` runs the same interview directly in any LLM session.
 
 ### Direct editing (anytime)
 
@@ -150,7 +153,7 @@ Every file in the framework is designed to be edited. Use the AI-assisted onboar
 
 - Copy any `*.template.md` to its non-template name and fill in the slots by hand.
 - Audit any `SKILL.md` and adjust domain-specific examples or steps.
-- Seed `knowledge_base/` with topic folders following the `_topic.template/` skeleton.
+- Seed `shared/knowledge_base/` with topic folders following the `_topic.template/` skeleton.
 
 The component READMEs inside each top-level folder walk you through what each file does and how to populate it.
 
@@ -220,7 +223,7 @@ A few of the most-used starting prompts, with what fires under the hood. Example
 - **Triage reviewer comments.** *"Triage these reviewer comments."* → `reviewer-reply-planning` fires; classifies each comment, flags which need your input on a structural decision.
 - **Run a full workflow.** *"Run the full analysis pipeline on this project."* → `analysis-pipeline` (the orchestrator) fires; chains plan, implement, review, iterate.
 
-You can also invoke skills by name when you want explicit control: *"Use the code-review skill on `data_clean.R`"* or *"Run the manuscript-pipeline."* Skills can be chained across sessions, and longer projects typically loop through `research-iterate` (in `skills/workflows/`) for multi-round refinement.
+You can also invoke skills by name when you want explicit control: *"Use the code-review skill on `data_clean.R`"* or *"Run the manuscript-pipeline."* Skills can be chained across sessions, and longer projects typically loop through `research-iterate` (in `shared/skills/workflows/`) for multi-round refinement.
 
 ### Iteration is the point
 
@@ -267,7 +270,7 @@ The dashboard at `tools/system-dashboard.html` is the central place to keep trac
 
 **The dashboard regenerates itself.** Two mechanisms keep it current without you remembering to run anything:
 
-- **Pre-commit git hook.** Whenever you stage changes to `skills/`, `agents/`, `knowledge_base/`, `conventions/`, or `setup/`, the hook at `tools/git-hooks/pre-commit` runs the generator and stages the updated dashboard alongside your commit. Install once per clone:
+- **Pre-commit git hook.** Whenever you stage changes to `shared/skills/`, `shared/agents/`, `shared/knowledge_base/`, `shared/conventions/`, or `setup/`, the hook at `tools/git-hooks/pre-commit` runs the generator and stages the updated dashboard alongside your commit. Install once per clone:
 
   ```bash
   ln -sf ../../tools/git-hooks/pre-commit .git/hooks/pre-commit
@@ -306,11 +309,11 @@ science-lab-AI-framework/
 ├── LICENSE-DOCS             CC BY 4.0 for documentation
 ├── LICENSE-CODE             MIT for tooling code
 │
-├── skills/                  invokable SKILL.md files
+├── shared/skills/                  invokable SKILL.md files
 │   ├── simple/              one-job skills (analysis-planning, manuscript-writing, code-review, ...)
 │   └── workflows/           multi-phase orchestrators (manuscript-pipeline, research-iterate, ...)
 │
-├── agents/                  specialist sub-agent role files
+├── shared/agents/                  specialist sub-agent role files
 │   ├── lab-director.md      task routing and cross-domain integration
 │   ├── quantitative-scientist.md   statistical modelling, ML, diagnostics
 │   ├── science-writer.md    literature research and manuscript drafting
@@ -318,12 +321,12 @@ science-lab-AI-framework/
 │   ├── extraction-validator.md   source-faithfulness verification
 │   └── _domain-specialist.template.md   skeleton for your own domain agents
 │
-├── knowledge_base/          topic-organised wiki for your lab's accumulated thinking
+├── shared/knowledge_base/          topic-organised wiki for your lab's accumulated thinking
 │   ├── SKILL.md             ingest / compile / query / maintain procedure
 │   ├── GLOBAL-CONCEPTS.template.md
 │   └── _topic.template/     skeleton showing the per-topic file format
 │
-├── conventions/             rules and protocols that skills load by reference
+├── shared/conventions/             rules and protocols that skills load by reference
 │   ├── research.md                          source-faithfulness contract (opinionated)
 │   ├── iteration-workflow.md                six-phase loop (opinionated)
 │   ├── research-quality-gates.md            analytic / visual / literature / framing gates (opinionated)
@@ -342,7 +345,7 @@ science-lab-AI-framework/
 │   ├── lab-onboarding.html  self-contained HTML form
 │   └── prompts/             helper prompts the setup skill uses
 │
-├── hooks/                   event-triggered Claude Code automation
+├── shared/hooks/                   event-triggered Claude Code automation
 │   ├── inject-conventions.sh   UserPromptSubmit: route prompts to always-load conventions
 │   ├── announce-skills.sh      UserPromptSubmit: enforce the "Using:" declaration
 │   ├── refresh-state.sh        Stop: regenerate dashboard at session end
@@ -376,7 +379,7 @@ The HTML form covers seven phases. Answers persist in `localStorage` so partial 
 
 The framework is yours to shape. Every file is editable, and the structure is built to accommodate replacement, removal, and extension. What ships in v0.2 is a starting point organised into two kinds of file:
 
-- **Suggested fundamentals** (ship populated). A small set of baseline content that reflects current best practices for using LLMs reliably in research, especially around minimising hallucinations and maintaining source faithfulness. Includes: `conventions/research.md` (source-faithfulness contract), `conventions/iteration-workflow.md`, `conventions/research-quality-gates.md`, `conventions/visual-review-protocol.md`, `conventions/readiness-assessment.md`, `conventions/system-improvement-protocol.md`, and the five core sub-agent role files under `agents/`. These are recommended, not required. Keep them, modify them, or replace them as your lab develops its own conventions.
+- **Suggested fundamentals** (ship populated). A small set of baseline content that reflects current best practices for using LLMs reliably in research, especially around minimising hallucinations and maintaining source faithfulness. Includes: `shared/conventions/research.md` (source-faithfulness contract), `shared/conventions/iteration-workflow.md`, `shared/conventions/research-quality-gates.md`, `shared/conventions/visual-review-protocol.md`, `shared/conventions/readiness-assessment.md`, `shared/conventions/system-improvement-protocol.md`, and the five core sub-agent role files under `shared/agents/`. These are recommended, not required. Keep them, modify them, or replace them as your lab develops its own conventions.
 - **Templates** (ship empty, for you to fill). Everything stylistic, domain-specific, or lab-specific: voice, manuscript format, figure format, code format, reply format, and the domain-specialist agent skeleton. These ship as `*.template.md` files and are populated either by the AI-assisted onboarding or by direct editing.
 
 The naming convention `*.template.md` flags the "yours to fill" files in `ls` output; everything else is a suggested starting point you can override at any time.
@@ -385,11 +388,11 @@ The naming convention `*.template.md` flags the "yours to fill" files in `ls` ou
 
 ## Extending the framework
 
-- **Add domain-specialist agents.** Copy `agents/_domain-specialist.template.md` to `agents/<your-specialist>.md` and fill in the slots. Update the Lab Director's routing table to send relevant tasks there.
+- **Add domain-specialist agents.** Copy `shared/agents/_domain-specialist.template.md` to `shared/agents/<your-specialist>.md` and fill in the slots. Update the Lab Director's routing table to send relevant tasks there.
 - **Add knowledge-base topics.** Use the `_topic.template/` as a skeleton; populate with articles. Every claim cites its source; the `literature-extractor` and `extraction-validator` agents enforce source faithfulness.
-- **Tune the skills.** The SKILL.md files in `skills/simple/` and `skills/workflows/` are designed to be edited. They are living documents, not fixed contracts.
-- **Use the iteration workflow.** `conventions/iteration-workflow.md` and `skills/workflows/research-iterate/SKILL.md` together provide a structured loop for converting analyses into publication-ready outputs.
-- **Self-update.** `conventions/system-improvement-protocol.md` defines how user feedback during a project becomes durable changes to the framework itself.
+- **Tune the skills.** The SKILL.md files in `shared/skills/simple/` and `shared/skills/workflows/` are designed to be edited. They are living documents, not fixed contracts.
+- **Use the iteration workflow.** `shared/conventions/iteration-workflow.md` and `shared/skills/workflows/research-iterate/SKILL.md` together provide a structured loop for converting analyses into publication-ready outputs.
+- **Self-update.** `shared/conventions/system-improvement-protocol.md` defines how user feedback during a project becomes durable changes to the framework itself.
 
 ---
 
@@ -404,7 +407,7 @@ The terms used in this framework follow the paper:
 | **Sub-agent** | A specialist role definition (markdown file) that the model adopts for a delimited task within a session. |
 | **Knowledge base** | A topic-organised, citation-anchored, markdown-native reference layer that the model loads for context. |
 | **Convention** | A rule file (voice, research integrity, format) loaded by skills as a reference. |
-| **Hook** | A deterministic script that fires on a system event (a git commit, a Claude Code prompt submission, a Claude Code session ending) rather than on user intent. Hooks are the framework's enforcement layer: they fire whether or not the model recognises that a rule should apply. The framework ships four hooks: a git pre-commit hook at `tools/git-hooks/pre-commit` plus three Claude Code hooks under `hooks/`. See `hooks/README.md`. |
+| **Hook** | A deterministic script that fires on a system event (a git commit, a Claude Code prompt submission, a Claude Code session ending) rather than on user intent. Hooks are the framework's enforcement layer: they fire whether or not the model recognises that a rule should apply. The framework ships four hooks: a git pre-commit hook at `tools/git-hooks/pre-commit` plus three Claude Code hooks under `shared/hooks/`. See `shared/hooks/README.md`. |
 
 Skills follow the open Agent Skills standard. Knowledge bases use plain Markdown for portability; retrieval can be wired through any framework that supports RAG or the Model Context Protocol.
 
@@ -442,7 +445,7 @@ Use the "Cite this repository" link in the repo's right sidebar for APA and othe
 
 ## Licence
 
-- **Documentation** (everything under `agents/`, `conventions/`, `knowledge_base/`, `setup/`, `skills/`, and the markdown files at root): Creative Commons Attribution 4.0 International (CC BY 4.0). See `LICENSE-DOCS`.
+- **Documentation** (everything under `shared/agents/`, `shared/conventions/`, `shared/knowledge_base/`, `setup/`, `shared/skills/`, and the markdown files at root): Creative Commons Attribution 4.0 International (CC BY 4.0). See `LICENSE-DOCS`.
 - **Code** (everything under `tools/`): MIT licence. See `LICENSE-CODE`.
 
 This dual-licensing reflects the framework's nature: the methodological scaffolding is documentation that benefits from broad reuse with attribution; the runnable tooling is code that benefits from permissive integration.
@@ -454,8 +457,8 @@ This dual-licensing reflects the framework's nature: the methodological scaffold
 The framework is built to be forked. Contributions back to the canonical repo are welcome in the following forms:
 
 - **Adopter case studies**: short writeups of how a lab adapted the framework, what worked, what did not. These directly inform the next iteration.
-- **Domain-specialist agents**: generic enough to be useful across labs, opinionated enough to be useful at all. PRs into `agents/community-specialists/`.
-- **Knowledge-base topic skeletons**: per-domain INDEX.md + a starter article on a methods topic. PRs into `knowledge_base/community-topics/`.
+- **Domain-specialist agents**: generic enough to be useful across labs, opinionated enough to be useful at all. PRs into `shared/agents/community-specialists/`.
+- **Knowledge-base topic skeletons**: per-domain INDEX.md + a starter article on a methods topic. PRs into `shared/knowledge_base/community-topics/`.
 - **Cross-harness ports**: adapters that let the framework run cleanly on GPT, Gemini, or open-weight models.
 - **Dashboard extensions**: new panels, better visualisations, alternative renderers.
 

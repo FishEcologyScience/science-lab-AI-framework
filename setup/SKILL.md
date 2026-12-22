@@ -1,11 +1,11 @@
 ---
 name: lab-onboarding
-description: Onboards a new lab into the science-lab-AI-framework by interviewing the adopter and populating template files in conventions/, agents/, and knowledge_base/. Use when the adopter says "set up the framework", "onboard my lab", "populate the templates", "run the lab interview", "configure science-lab-AI-framework for my group", or pastes an export from setup/lab-onboarding.html. Has two entry modes: ingest the HTML export text, or run a chat-driven interview that asks the same questions phase by phase.
+description: Onboards a new lab into the science-lab-AI-framework by interviewing the adopter and populating template files in shared/conventions/, shared/agents/, and shared/knowledge_base/. Use when the adopter says "set up the framework", "onboard my lab", "populate the templates", "run the lab interview", "configure science-lab-AI-framework for my group", or pastes an export from setup/lab-onboarding.html. Has two entry modes: ingest the HTML export text, or run a chat-driven interview that asks the same questions phase by phase.
 ---
 
 # Lab onboarding: populating the science-lab-AI-framework for a new adopter
 
-> The headline adopter feature. Takes a freshly forked copy of `science-lab-AI-framework` and turns it into a lab-specific working framework by filling in every `[adopter: ...]` slot across `conventions/`, seeding `agents/` with domain specialists, and scaffolding the first three `knowledge_base/` topics.
+> The headline adopter feature. Takes a freshly forked copy of `science-lab-AI-framework` and turns it into a lab-specific working framework by filling in every `[adopter: ...]` slot across `shared/conventions/`, seeding `shared/agents/` with domain specialists, and scaffolding the first three `shared/knowledge_base/` topics.
 
 ## When to trigger
 
@@ -33,14 +33,14 @@ The skill writes or updates these files in the adopter's fork of `science-lab-AI
 
 | Target path | Source template | Phase that drives it |
 |---|---|---|
-| `conventions/voice.md` | `conventions/voice.template.md` | Phase 2 |
-| `conventions/manuscript-format.md` | `conventions/manuscript-format.template.md` (or scaffold if absent) | Phase 3 |
-| `conventions/code-format.md` | `conventions/code-format.template.md` (or scaffold if absent) | Phase 4 |
-| `conventions/figure-format.md` | `conventions/figure-format.template.md` (or scaffold if absent) | Phase 4 |
-| `conventions/research.md` | already populated; leave as-is unless adopter overrides | Phase 3 |
-| `agents/<specialist>.md` | one file per Phase 5 specialist; scaffolded from `agents/quantitative-scientist.md` as a structural model | Phase 5 |
-| `knowledge_base/<topic>/INDEX.md` | `knowledge_base/_topic.template/INDEX.md` (or scaffold if absent) | Phase 6 |
-| `knowledge_base/<topic>/<seed-article>.md` | scaffolded placeholder | Phase 6 |
+| `shared/conventions/voice.md` | `shared/conventions/voice.template.md` | Phase 2 |
+| `shared/conventions/manuscript-format.md` | `shared/conventions/manuscript-format.template.md` (or scaffold if absent) | Phase 3 |
+| `shared/conventions/code-format.md` | `shared/conventions/code-format.template.md` (or scaffold if absent) | Phase 4 |
+| `shared/conventions/figure-format.md` | `shared/conventions/figure-format.template.md` (or scaffold if absent) | Phase 4 |
+| `shared/conventions/research.md` | already populated; leave as-is unless adopter overrides | Phase 3 |
+| `shared/agents/<specialist>.md` | one file per Phase 5 specialist; scaffolded from `shared/agents/quantitative-scientist.md` as a structural model | Phase 5 |
+| `shared/knowledge_base/<topic>/INDEX.md` | `shared/knowledge_base/_topic.template/INDEX.md` (or scaffold if absent) | Phase 6 |
+| `shared/knowledge_base/<topic>/<seed-article>.md` | scaffolded placeholder | Phase 6 |
 | `setup/onboarding-record.md` | new file, full transcript of adopter answers, for audit and re-run | Phase 8 |
 
 All `.template` suffixes are dropped on save. The skill never overwrites a populated convention file without explicit confirmation.
@@ -76,7 +76,7 @@ The highest-leverage section. Two parts:
 
 The skill loads `setup/prompts/voice-from-samples.md` and runs the embedded prompt against the pasted samples to infer hedging patterns, sentence rhythm, and vocabulary. Inferred rules are merged with the adopter's explicit preferences (explicit wins on conflict).
 
-Output: a fully populated `conventions/voice.md` with every `[adopter: ...]` slot in `voice.template.md` resolved. Worked example blocks from the template are removed.
+Output: a fully populated `shared/conventions/voice.md` with every `[adopter: ...]` slot in `voice.template.md` resolved. Worked example blocks from the template are removed.
 
 ## Phase 3: Manuscript norms
 
@@ -88,9 +88,9 @@ Ask for or extract:
 - Figure caption length (terse / standard / verbose).
 - Abstract structure (structured headings vs single paragraph).
 - Any journal-specific quirks (e.g. *Methods in Ecology and Evolution* application-paper conventions, BES journal preprint-first norms).
-- Source-integrity stance (does the lab require verbatim quotation provenance for every cited claim, or accept paraphrase). This drives whether `conventions/research.md` needs softening or stays at the strict default.
+- Source-integrity stance (does the lab require verbatim quotation provenance for every cited claim, or accept paraphrase). This drives whether `shared/conventions/research.md` needs softening or stays at the strict default.
 
-Populates `conventions/manuscript-format.md`. If no template file exists, the skill writes a minimal scaffold matching the structure described in `CLAUDE.md`'s always-load conventions table.
+Populates `shared/conventions/manuscript-format.md`. If no template file exists, the skill writes a minimal scaffold matching the structure described in `AGENTS.md`'s always-load conventions table.
 
 ## Phase 4: Code stack
 
@@ -106,7 +106,7 @@ Ask for or extract:
 - Version control (git only / git + GitHub / GitHub Actions / Zenodo deposits).
 - Reproducibility expectations (containerised, lockfile, README-only, none).
 
-Populates `conventions/code-format.md` and `conventions/figure-format.md`.
+Populates `shared/conventions/code-format.md` and `shared/conventions/figure-format.md`.
 
 The skill loads `setup/prompts/code-format-from-repo.md` and offers to scan a sample script if the adopter wants the inferred conventions to come from real code rather than self-report.
 
@@ -123,7 +123,7 @@ Ask the adopter to:
 1. Confirm or revise the suggested list.
 2. For each chosen specialist, name two or three core sub-topics and two or three signature methods.
 
-For each confirmed specialist, scaffold an agent file at `agents/<specialist>.md` using `agents/quantitative-scientist.md` as the structural model. The skill fills in: persona block, knowledge-base read-list, core methods, default deliverables. Leave the rest as scaffolding the adopter can elaborate on later.
+For each confirmed specialist, scaffold an agent file at `shared/agents/<specialist>.md` using `shared/agents/quantitative-scientist.md` as the structural model. The skill fills in: persona block, knowledge-base read-list, core methods, default deliverables. Leave the rest as scaffolding the adopter can elaborate on later.
 
 ## Phase 6: Knowledge-base seed
 
@@ -135,10 +135,10 @@ Ask the adopter to name three topics to seed first. These should be high-traffic
 
 The skill loads `setup/prompts/kb-topic-seed.md` and runs the embedded scaffolding prompt. For each topic, it creates:
 
-- `knowledge_base/<topic>/INDEX.md` (folder-level overview, scope, article list).
-- `knowledge_base/<topic>/<placeholder-article>.md` (skeleton with section headers and a `[adopter: write this]` placeholder).
+- `shared/knowledge_base/<topic>/INDEX.md` (folder-level overview, scope, article list).
+- `shared/knowledge_base/<topic>/<placeholder-article>.md` (skeleton with section headers and a `[adopter: write this]` placeholder).
 
-Research-integrity conventions are honoured: every article scaffold includes a top note pointing at `conventions/research.md` and instructing future contributors to use the Literature Extractor and Extraction Validator agents for any cited claims.
+Research-integrity conventions are honoured: every article scaffold includes a top note pointing at `shared/conventions/research.md` and instructing future contributors to use the Literature Extractor and Extraction Validator agents for any cited claims.
 
 ## Phase 7: Quality preferences
 
@@ -150,7 +150,7 @@ The `research-iterate` workflow runs an analysis through five quality gates (Ana
 - **Literature gate**: confirm whether the lab requires literature contextualisation before publication-ready (some labs leave this for the manuscript phase).
 - **Framing gate**: confirm whether the lab uses framing review (advocacy vs descriptive scoping).
 
-Phase 7 outputs a short addendum file at `conventions/research-quality-gates-lab-overrides.md` (only created if any gate is renamed or has lab-specific thresholds). The base file is left untouched.
+Phase 7 outputs a short addendum file at `shared/conventions/research-quality-gates-lab-overrides.md` (only created if any gate is renamed or has lab-specific thresholds). The base file is left untouched.
 
 ## Phase 8: File generation
 
@@ -167,7 +167,7 @@ The skill also writes `setup/onboarding-record.md`: the full transcript of adopt
 
 ### Generation rules
 
-- **Never overwrite a non-template file silently.** If `conventions/voice.md` already exists (not `voice.template.md`), pause and ask whether to overwrite, write to `voice.lab-onboarding.md` as a sibling, or skip.
+- **Never overwrite a non-template file silently.** If `shared/conventions/voice.md` already exists (not `voice.template.md`), pause and ask whether to overwrite, write to `voice.lab-onboarding.md` as a sibling, or skip.
 - **Preserve template comments.** Any HTML-style comment in a template that begins with `<!-- keep -->` is copied verbatim.
 - **Strip worked examples.** Every `> **Example: ...** ... ` block in a template is removed on generation (these are instructional only).
 - **Apply voice constraints.** No em-dashes anywhere in generated text (use colons, semicolons, parentheses, or restructure). No superlatives in scaffold text.
@@ -178,17 +178,17 @@ After Phase 8, the skill reports a summary table:
 
 ```
 Generated files:
-  conventions/voice.md                                   (Phase 2)
-  conventions/manuscript-format.md                       (Phase 3)
-  conventions/code-format.md                             (Phase 4)
-  conventions/figure-format.md                           (Phase 4)
-  agents/camera-trap-wildlife-specialist.md              (Phase 5)
-  agents/small-mammal-population-ecologist.md            (Phase 5)
-  knowledge_base/camera-trap-methods/INDEX.md            (Phase 6)
-  knowledge_base/camera-trap-methods/detection-probability.md   (Phase 6)
-  knowledge_base/occupancy-modelling/INDEX.md            (Phase 6)
-  knowledge_base/occupancy-modelling/multi-species-occupancy.md (Phase 6)
-  knowledge_base/small-mammal-microhabitat/INDEX.md      (Phase 6)
+  shared/conventions/voice.md                                   (Phase 2)
+  shared/conventions/manuscript-format.md                       (Phase 3)
+  shared/conventions/code-format.md                             (Phase 4)
+  shared/conventions/figure-format.md                           (Phase 4)
+  shared/agents/camera-trap-wildlife-specialist.md              (Phase 5)
+  shared/agents/small-mammal-population-ecologist.md            (Phase 5)
+  shared/knowledge_base/camera-trap-methods/INDEX.md            (Phase 6)
+  shared/knowledge_base/camera-trap-methods/detection-probability.md   (Phase 6)
+  shared/knowledge_base/occupancy-modelling/INDEX.md            (Phase 6)
+  shared/knowledge_base/occupancy-modelling/multi-species-occupancy.md (Phase 6)
+  shared/knowledge_base/small-mammal-microhabitat/INDEX.md      (Phase 6)
   setup/onboarding-record.md                             (audit trail)
 ```
 

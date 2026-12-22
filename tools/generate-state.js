@@ -19,12 +19,12 @@
  *
  * Expected directory layout (under --root)
  * ----------------------------------------
- *   skills/simple/<skill-name>/SKILL.md
- *   skills/workflows/<workflow-name>/SKILL.md
- *   agents/<agent>.md                  (also picks up _*.template.md)
- *   knowledge_base/<topic>/...         (template folders prefixed with _ are flagged)
- *   conventions/<name>.md              (suggested fundamental, ships populated)
- *   conventions/<name>.template.md     (scaffold; flagged as unpopulated when the
+ *   shared/skills/simple/<skill-name>/SKILL.md
+ *   shared/skills/workflows/<workflow-name>/SKILL.md
+ *   shared/agents/<agent>.md                  (also picks up _*.template.md)
+ *   shared/knowledge_base/<topic>/...         (template folders prefixed with _ are flagged)
+ *   shared/conventions/<name>.md              (suggested fundamental, ships populated)
+ *   shared/conventions/<name>.template.md     (scaffold; flagged as unpopulated when the
  *                                       sibling <name>.md is absent)
  *   setup/prompts/<*.md>               (optional onboarding prompts)
  *
@@ -192,11 +192,11 @@ function collapse(s) {
 }
 
 // ---------------------------------------------------------------------------
-// Skills: skills/simple/<name>/SKILL.md and skills/workflows/<name>/SKILL.md
+// Skills: shared/skills/simple/<name>/SKILL.md and shared/skills/workflows/<name>/SKILL.md
 // ---------------------------------------------------------------------------
 
 function scanSkills(category) {
-  const dir = path.join(ROOT, 'skills', category);
+  const dir = path.join(ROOT, 'shared', 'skills', category);
   const out = [];
   for (const entry of listDir(dir)) {
     if (!entry.isDirectory()) continue;
@@ -218,11 +218,11 @@ function scanSkills(category) {
 }
 
 // ---------------------------------------------------------------------------
-// Agents: agents/*.md, distinguishing core from _*.template.md
+// Agents: shared/agents/*.md, distinguishing core from _*.template.md
 // ---------------------------------------------------------------------------
 
 function scanAgents() {
-  const dir = path.join(ROOT, 'agents');
+  const dir = path.join(ROOT, 'shared', 'agents');
   const core = [];
   const templates = [];
   const SKIP = new Set(['README.md', 'SKILL.md', 'INDEX.md']);
@@ -249,11 +249,11 @@ function scanAgents() {
 }
 
 // ---------------------------------------------------------------------------
-// Knowledge base: knowledge_base/<topic>/ folders; templates prefixed with _
+// Knowledge base: shared/knowledge_base/<topic>/ folders; templates prefixed with _
 // ---------------------------------------------------------------------------
 
 function scanKnowledgeBase() {
-  const dir = path.join(ROOT, 'knowledge_base');
+  const dir = path.join(ROOT, 'shared', 'knowledge_base');
   const topics = [];
   const templates = [];
   for (const entry of listDir(dir)) {
@@ -301,7 +301,7 @@ function scanKnowledgeBase() {
 // ---------------------------------------------------------------------------
 
 function scanConventions() {
-  const dir = path.join(ROOT, 'conventions');
+  const dir = path.join(ROOT, 'shared', 'conventions');
   const SKIP = new Set(['README.md', 'INDEX.md', 'SKILL.md']);
   const files = listDir(dir).filter(e =>
     e.isFile() && e.name.endsWith('.md') && !SKIP.has(e.name)
@@ -366,7 +366,7 @@ function scanSetup() {
 // ---------------------------------------------------------------------------
 
 function scanFramework() {
-  const claudeMd = readFile(path.join(ROOT, 'CLAUDE.md'));
+  const claudeMd = (readFile(path.join(ROOT, 'AGENTS.md')) || readFile(path.join(ROOT, 'CLAUDE.md')));
   const meta = { name: path.basename(ROOT), version: null, status: null };
   const versionMatch = claudeMd.match(/v(\d+(?:\.\d+)+)/);
   if (versionMatch) meta.version = 'v' + versionMatch[1];

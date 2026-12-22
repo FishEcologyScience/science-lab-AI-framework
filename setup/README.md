@@ -2,7 +2,7 @@
 
 ## What this folder is for
 
-Setup is the lab's on-ramp into the framework. Paper §3 argues that the value of a lab-specific AI assistant comes from lab-specific configuration: a generic voice convention, a generic agent roster, and an empty knowledge base produce generic outputs. Setup closes that gap by walking the lab through a structured interview that emits populated versions of the template files in `conventions/`, draft domain-specialist agents in `agents/`, and seeded topics in `knowledge_base/`.
+Setup is the lab's on-ramp into the framework. Paper §3 argues that the value of a lab-specific AI assistant comes from lab-specific configuration: a generic voice convention, a generic agent roster, and an empty knowledge base produce generic outputs. Setup closes that gap by walking the lab through a structured interview that emits populated versions of the template files in `shared/conventions/`, draft domain-specialist agents in `shared/agents/`, and seeded topics in `shared/knowledge_base/`.
 
 Two interview modes are supported: a browser-based HTML form (good for human-first setup, with localStorage so the lab can pause and resume) and a `SKILL.md`-driven conversational interview (good for AI-assisted setup, where the model conducts the interview directly).
 
@@ -37,16 +37,16 @@ Form state persists in browser localStorage. At any step, the form can export a 
 
 **Conversational route.** Run `setup/SKILL.md` in a Claude Code (or compatible) session. The model conducts the same interview in dialogue, asking for sample files when needed and producing the populated convention and agent files directly. Useful when the lab already has an AI assistant configured and prefers a guided conversation.
 
-In both routes, the output is the same: every `*.template.md` file in `conventions/` gets a non-template replacement; the `agents/_domain-specialist.template.md` produces one or more populated `<role>.md` files; the `knowledge_base/_topic.template/` produces one or more populated `<topic>/` directories with seeded `INDEX.md` and starter `raw/` summaries.
+In both routes, the output is the same: every `*.template.md` file in `shared/conventions/` gets a non-template replacement; the `shared/agents/_domain-specialist.template.md` produces one or more populated `<role>.md` files; the `shared/knowledge_base/_topic.template/` produces one or more populated `<topic>/` directories with seeded `INDEX.md` and starter `raw/` summaries.
 
 ## What good looks like
 
 A completed setup leaves the framework with:
 
-- `conventions/voice.md` (replacing `voice.template.md`), populated from the lab's sample papers. The new file states the lab's hedging calibration, sentence-length norms, em-dash policy, and preferred verbs.
-- `conventions/code-format.md` (replacing the template), populated from the lab's most recent project repository. The file names the language, project structure, plotting library, and naming conventions.
-- `agents/camera-trap-wildlife-specialist.md` (or whichever specialist the lab needs), with defined scope, default protocols, and deferrals.
-- `knowledge_base/<topic>/INDEX.md` for two or three topics, each with two to four seeded articles drawn from the lab's foundational reading list.
+- `shared/conventions/voice.md` (replacing `voice.template.md`), populated from the lab's sample papers. The new file states the lab's hedging calibration, sentence-length norms, em-dash policy, and preferred verbs.
+- `shared/conventions/code-format.md` (replacing the template), populated from the lab's most recent project repository. The file names the language, project structure, plotting library, and naming conventions.
+- `shared/agents/camera-trap-wildlife-specialist.md` (or whichever specialist the lab needs), with defined scope, default protocols, and deferrals.
+- `shared/knowledge_base/<topic>/INDEX.md` for two or three topics, each with two to four seeded articles drawn from the lab's foundational reading list.
 
 Here is the kind of question the interview asks, with an example ecology lab's answer:
 
@@ -65,4 +65,4 @@ Here is the kind of question the interview asks, with an example ecology lab's a
 - **Templates throughout the framework.** Setup is the only step that converts `*.template.md` files into non-template lab-specific versions. Skills and agents reference the non-template names; until setup runs, they fall back to the templates.
 - **Prompts are reusable.** Each `prompts/<step>.md` is a self-contained mini-task. The lab can re-run any one of them (e.g., re-extract voice from a new batch of papers) without re-doing the full interview.
 - **Dashboard reflects setup state.** `tools/generate-state.js` reports which conventions are populated versus still templated. A fresh dashboard after setup should show high coverage; gaps surface what is still missing.
-- **Iteration workflow refines setup outputs.** Setup produces a v1. The iteration workflow defined in `conventions/iteration-workflow.md` is how the lab refines the conventions, agents, and KB topics over time as projects surface gaps.
+- **Iteration workflow refines setup outputs.** Setup produces a v1. The iteration workflow defined in `shared/conventions/iteration-workflow.md` is how the lab refines the conventions, agents, and KB topics over time as projects surface gaps.

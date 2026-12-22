@@ -1,6 +1,6 @@
 # Code-format inference from a sample script
 
-A prompt template invoked by `setup/SKILL.md` Phase 4. Used to infer code-format rules from a representative script the adopter provides, then populate `conventions/code-format.md` from `conventions/code-format.template.md`.
+A prompt template invoked by `setup/SKILL.md` Phase 4. Used to infer code-format rules from a representative script the adopter provides, then populate `shared/conventions/code-format.md` from `shared/conventions/code-format.template.md`.
 
 ## Inputs
 
@@ -39,7 +39,7 @@ If the explicit answer was "tidyverse" but the script uses base R, ask the adopt
 
 ## Output
 
-Populate every `[adopter: ...]` slot in `conventions/code-format.template.md` with content derived from the inference and the explicit preferences. Sections to fill typically include:
+Populate every `[adopter: ...]` slot in `shared/conventions/code-format.template.md` with content derived from the inference and the explicit preferences. Sections to fill typically include:
 
 - Language and stack (with library list).
 - Naming conventions.
@@ -54,7 +54,7 @@ Remove every worked-example block from the template before saving. The generated
 
 ## Voice constraints
 
-The generated `conventions/code-format.md` must comply with the framework voice rules:
+The generated `shared/conventions/code-format.md` must comply with the framework voice rules:
 
 - No em-dashes (use colons, semicolons, parentheses).
 - No superlatives.
@@ -62,5 +62,5 @@ The generated `conventions/code-format.md` must comply with the framework voice 
 
 ## Output paths
 
-- `conventions/code-format.md`
-- `conventions/figure-format.md` (the plotting findings are extracted into a separate file because figures are referenced by multiple workflows).
+- `shared/conventions/code-format.md`
+- `shared/conventions/figure-format.md` (the plotting findings are extracted into a separate file because figures are referenced by multiple workflows).

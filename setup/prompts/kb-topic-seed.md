@@ -10,11 +10,11 @@ A prompt template invoked by `setup/SKILL.md` Phase 6. Used to scaffold the firs
 
 ## Prompt body (run for each of the three topics)
 
-For each topic, build the folder skeleton in `knowledge_base/<topic>/` as follows.
+For each topic, build the folder skeleton in `shared/knowledge_base/<topic>/` as follows.
 
 ### Step 1: Create the topic folder
 
-Create `knowledge_base/<topic>/` if it does not exist.
+Create `shared/knowledge_base/<topic>/` if it does not exist.
 
 ### Step 2: Write `INDEX.md`
 
@@ -42,12 +42,12 @@ The index is a short overview that tells future readers (human or model) what th
 ## Maintenance notes
 
 - Last updated: <YYYY-MM-DD>
-- Source-integrity convention: all cited claims in this topic follow `conventions/research.md`. New articles are drafted using the Literature Extractor and Extraction Validator agents for any quantitative or attributed claim. See `agents/literature-extractor.md` and `agents/extraction-validator.md`.
+- Source-integrity convention: all cited claims in this topic follow `shared/conventions/research.md`. New articles are drafted using the Literature Extractor and Extraction Validator agents for any quantitative or attributed claim. See `shared/agents/literature-extractor.md` and `shared/agents/extraction-validator.md`.
 ```
 
 ### Step 3: Write one placeholder article per stated title
 
-For each of the 2 to 3 placeholder article titles the adopter named, create `knowledge_base/<topic>/<article-slug>.md` with:
+For each of the 2 to 3 placeholder article titles the adopter named, create `shared/knowledge_base/<topic>/<article-slug>.md` with:
 
 ```
 # <Article title>
@@ -78,7 +78,7 @@ For each of the 2 to 3 placeholder article titles the adopter named, create `kno
 
 - Parent topic: [<topic name>](./INDEX.md)
 - Related articles in this lab's KB: [adopter: add as the KB grows]
-- Related conventions: `conventions/research.md`
+- Related conventions: `shared/conventions/research.md`
 
 ## Maintenance notes
 
@@ -114,6 +114,6 @@ This worked example is illustrative only. Strip it from any generated file.
 
 ## Output paths
 
-- `knowledge_base/<topic-1>/INDEX.md` and 2 to 3 article scaffolds.
-- `knowledge_base/<topic-2>/INDEX.md` and 2 to 3 article scaffolds.
-- `knowledge_base/<topic-3>/INDEX.md` and 2 to 3 article scaffolds.
+- `shared/knowledge_base/<topic-1>/INDEX.md` and 2 to 3 article scaffolds.
+- `shared/knowledge_base/<topic-2>/INDEX.md` and 2 to 3 article scaffolds.
+- `shared/knowledge_base/<topic-3>/INDEX.md` and 2 to 3 article scaffolds.

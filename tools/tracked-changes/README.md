@@ -1,6 +1,6 @@
 # tools/tracked-changes/
 
-Two Python scripts that produce Word-compatible tracked-changes `.docx` files from inline markup in markdown. Used by the reviewer-reply workflows (`skills/simple/reviewer-reply-drafting/`, `skills/workflows/reviewer-reply-pipeline/`).
+Two Python scripts that produce Word-compatible tracked-changes `.docx` files from inline markup in markdown. Used by the reviewer-reply workflows (`shared/skills/simple/reviewer-reply-drafting/`, `shared/skills/workflows/reviewer-reply-pipeline/`).
 
 ## Why these exist
 
@@ -81,9 +81,9 @@ The two scripts are read-only as shipped. If you want to change the markup synta
 
 ## Integration with the reviewer-reply skills
 
-`skills/simple/reviewer-reply-drafting/SKILL.md` invokes `apply_tracked_changes.py` after the drafting agent has produced the marked-up markdown. The skill expects the script at `tools/tracked-changes/apply_tracked_changes.py` (this path). If you relocate the scripts, update the path in the skill.
+`shared/skills/simple/reviewer-reply-drafting/SKILL.md` invokes `apply_tracked_changes.py` after the drafting agent has produced the marked-up markdown. The skill expects the script at `tools/tracked-changes/apply_tracked_changes.py` (this path). If you relocate the scripts, update the path in the skill.
 
-`skills/workflows/reviewer-reply-pipeline/SKILL.md` orchestrates the full reviewer-reply cycle; the drafting step delegates to the script as described above.
+`shared/skills/workflows/reviewer-reply-pipeline/SKILL.md` orchestrates the full reviewer-reply cycle; the drafting step delegates to the script as described above.
 
 ## Limitations
 

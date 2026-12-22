@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 #
 # pre-commit hook: regenerate the dashboard whenever framework files change.
 #
@@ -17,7 +17,7 @@ if [ "${SKIP_DASHBOARD:-0}" = "1" ]; then
 fi
 
 # Look at what's staged. Only regenerate if framework surface files changed.
-changed=$(git diff --cached --name-only | grep -E '^(skills|agents|knowledge_base|conventions|setup)/' || true)
+changed=$(git diff --cached --name-only | grep -E '^(shared|setup)/' || true)
 
 if [ -z "$changed" ]; then
   exit 0

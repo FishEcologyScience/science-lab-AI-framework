@@ -63,7 +63,7 @@ node tools/generate-state.js \
 
 **Dependency.** Node.js (any version 18 or newer). No npm packages are required; the generator uses only the Node standard library (`fs`, `path`). The lab can run the generator on a laptop, on CI, or as part of a setup script.
 
-**Customisation.** The generator scans for files matching expected patterns (`skills/simple/*/SKILL.md`, `skills/workflows/*/SKILL.md`, `conventions/*.md`, `conventions/*.template.md`, `agents/*.md`, `knowledge_base/*/`). If the lab restructures the framework (e.g., adds a new top-level workflow category), edit `generate-state.js` to add the new scan path. The script is short and uncomplicated; expect to spend ten minutes adapting it.
+**Customisation.** The generator scans for files matching expected patterns (`shared/skills/simple/*/SKILL.md`, `shared/skills/workflows/*/SKILL.md`, `shared/conventions/*.md`, `shared/conventions/*.template.md`, `shared/agents/*.md`, `shared/knowledge_base/*/`). If the lab restructures the framework (e.g., adds a new top-level workflow category), edit `generate-state.js` to add the new scan path. The script is short and uncomplicated; expect to spend ten minutes adapting it.
 
 ## What each panel shows
 
@@ -71,11 +71,11 @@ node tools/generate-state.js \
 
 **Skills.** Workflow skills and simple skills with their frontmatter description, file path, and modification date.
 
-**Agents.** The core agent roster from `agents/*.md`. Domain-specialist templates (`_*.template.md` or `*.template.md`) appear in a separate section.
+**Agents.** The core agent roster from `shared/agents/*.md`. Domain-specialist templates (`_*.template.md` or `*.template.md`) appear in a separate section.
 
-**Knowledge base.** Topic folders under `knowledge_base/`, with article counts and INDEX.md presence. Folders prefixed with `_` are flagged as templates.
+**Knowledge base.** Topic folders under `shared/knowledge_base/`, with article counts and INDEX.md presence. Folders prefixed with `_` are flagged as templates.
 
-**Conventions.** Each file under `conventions/` with status: `opinionated` (ships filled-in), `populated` (template has a sibling `.md` copy), or `template only` (still needs adopter content).
+**Conventions.** Each file under `shared/conventions/` with status: `opinionated` (ships filled-in), `populated` (template has a sibling `.md` copy), or `template only` (still needs adopter content).
 
 **Setup.** Onboarding prompts under `setup/prompts/` plus a recap of which conventions are populated.
 

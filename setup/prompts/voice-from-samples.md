@@ -1,6 +1,6 @@
 # Voice inference from sample paragraphs
 
-A prompt template invoked by `setup/SKILL.md` Phase 2. Used to infer voice rules from 2 to 3 sample paragraphs pasted by the adopter, then populate `conventions/voice.md` from `conventions/voice.template.md`.
+A prompt template invoked by `setup/SKILL.md` Phase 2. Used to infer voice rules from 2 to 3 sample paragraphs pasted by the adopter, then populate `shared/conventions/voice.md` from `shared/conventions/voice.template.md`.
 
 ## Inputs
 
@@ -29,11 +29,11 @@ Identify and record:
 
 The adopter's explicit Phase 2 Part B answers always win on conflict with the inferred rules. The inference fills gaps the adopter did not explicitly cover.
 
-If the adopter selected "keep em-dash ban" (the framework default) but the samples contain em-dashes, note the discrepancy and prefer the explicit preference. Add a short note in `conventions/voice.md` Section 3 explaining that the published voice once used em-dashes but the lab has chosen to retire them going forward.
+If the adopter selected "keep em-dash ban" (the framework default) but the samples contain em-dashes, note the discrepancy and prefer the explicit preference. Add a short note in `shared/conventions/voice.md` Section 3 explaining that the published voice once used em-dashes but the lab has chosen to retire them going forward.
 
 ## Output
 
-Populate every `[adopter: ...]` slot in `conventions/voice.template.md` with content derived from the inference and the explicit preferences. Specifically:
+Populate every `[adopter: ...]` slot in `shared/conventions/voice.template.md` with content derived from the inference and the explicit preferences. Specifically:
 
 - Section 1 (Register): fill from explicit preference + inferred technical density.
 - Section 2 (Hedging calibration): fill from the inferred patterns in step 1 above.
@@ -49,7 +49,7 @@ Remove every worked-example block (`> **Example: ...**`) from the template befor
 
 ## Voice constraints on the generated file itself
 
-The generated `conventions/voice.md` must comply with the rules it is documenting:
+The generated `shared/conventions/voice.md` must comply with the rules it is documenting:
 
 - No em-dashes in the prose (use colons, semicolons, parentheses, or restructure).
 - No superlatives in scaffold text.
@@ -57,4 +57,4 @@ The generated `conventions/voice.md` must comply with the rules it is documentin
 
 ## Output path
 
-`conventions/voice.md` (with `.template` suffix dropped).
+`shared/conventions/voice.md` (with `.template` suffix dropped).

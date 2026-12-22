@@ -253,7 +253,7 @@
     <p class="subtitle">Configuring <code style="font-family:'Menlo','Monaco',monospace;font-size:14px;background:var(--accent-soft);padding:1px 5px;border-radius:3px;">science-lab-AI-framework</code> for your lab.</p>
 
     <div class="intro">
-      <p>This form gathers what the framework needs to populate your lab's <code>conventions/</code>, scaffold domain-specialist agents under <code>agents/</code>, and seed your first three knowledge-base topics. Seven phases. Answer as much or as little as you want; you can come back later.</p>
+      <p>This form gathers what the framework needs to populate your lab's <code>shared/conventions/</code>, scaffold domain-specialist agents under <code>shared/agents/</code>, and seed your first three knowledge-base topics. Seven phases. Answer as much or as little as you want; you can come back later.</p>
       <p>Answers are stored in this browser tab only (localStorage). When you finish, use <strong>Export to text</strong> at the bottom to generate a block you can paste into a chat session running the <code>lab-onboarding</code> skill, or <strong>Download .txt</strong> to save it as a file.</p>
       <p>The minimum viable batch is Phases 1, 2, and 4. The rest can be filled in over time.</p>
       <p class="progress" id="progress">0 / 0 answered</p>
@@ -430,7 +430,7 @@
 
   <!-- ============ Phase 4 ============ -->
   <h2>4. Code stack</h2>
-  <p class="section-hint">Drives conventions/code-format.md and conventions/figure-format.md.</p>
+  <p class="section-hint">Drives shared/conventions/code-format.md and shared/conventions/figure-format.md.</p>
   <hr>
 
   <div class="q">
@@ -755,8 +755,8 @@ function buildExportText() {
   out += "INSTRUCTION FOR THE MODEL\n";
   out += "-".repeat(70) + "\n";
   out += "Invoke the `lab-onboarding` skill (setup/SKILL.md) in Mode A (ingest\n";
-  out += "export). Use the answers below to populate conventions/, agents/, and\n";
-  out += "knowledge_base/ per the skill's Phase 8 generation rules. Report what\n";
+  out += "export). Use the answers below to populate shared/conventions/, shared/agents/, and\n";
+  out += "shared/knowledge_base/ per the skill's Phase 8 generation rules. Report what\n";
   out += "was created and prompt the adopter for verification.\n\n";
   out += "ADOPTER ANSWERS\n";
   out += "=".repeat(70) + "\n\n";
