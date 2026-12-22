@@ -20,7 +20,7 @@
 ---
 
 > [!NOTE]
-> **FESL layout.** In this fork, every framework component lives under `shared/` (lab-wide, committed) with a mirrored, gitignored `personal/` tree for individual additions. AI instructions live in `AGENTS.md`; `CLAUDE.md` and `.github/copilot-instructions.md` only point to it. Folder trees further down this README reflect the upstream layout: read `agents/` as `shared/agents/`, and so on. See `personal/README.md` for how personal files are discovered and layered.
+> **FESL layout.** In this fork, every framework component lives under `shared/` (lab-wide, committed) with a mirrored, gitignored `personal/` tree for individual additions. AI instructions live in `AGENTS.md`; `CLAUDE.md` and `.github/copilot-instructions.md` only point to it. See `personal/README.md` for how personal files are discovered and layered.
 
 ## Contents
 
@@ -304,59 +304,47 @@ The dashboard is intentionally dependency-free static HTML. No server, no build 
 
 ```
 science-lab-AI-framework/
-├── README.md                this file
-├── CLAUDE.md                master instruction file: routing tables, always-load contracts, operating principles
-├── LICENSE-DOCS             CC BY 4.0 for documentation
-├── LICENSE-CODE             MIT for tooling code
-│
-├── shared/skills/                  invokable SKILL.md files
-│   ├── simple/              one-job skills (analysis-planning, manuscript-writing, code-review, ...)
-│   └── workflows/           multi-phase orchestrators (manuscript-pipeline, research-iterate, ...)
-│
-├── shared/agents/                  specialist sub-agent role files
-│   ├── lab-director.md      task routing and cross-domain integration
-│   ├── quantitative-scientist.md   statistical modelling, ML, diagnostics
-│   ├── science-writer.md    literature research and manuscript drafting
-│   ├── literature-extractor.md   verbatim quantitative extraction with provenance
-│   ├── extraction-validator.md   source-faithfulness verification
-│   └── _domain-specialist.template.md   skeleton for your own domain agents
-│
-├── shared/knowledge_base/          topic-organised wiki for your lab's accumulated thinking
-│   ├── SKILL.md             ingest / compile / query / maintain procedure
-│   ├── GLOBAL-CONCEPTS.template.md
-│   └── _topic.template/     skeleton showing the per-topic file format
-│
-├── shared/conventions/             rules and protocols that skills load by reference
-│   ├── research.md                          source-faithfulness contract (opinionated)
-│   ├── iteration-workflow.md                six-phase loop (opinionated)
-│   ├── research-quality-gates.md            analytic / visual / literature / framing gates (opinionated)
-│   ├── visual-review-protocol.md            render-and-read for figures (opinionated)
-│   ├── readiness-assessment.md              expertise coverage check (opinionated)
-│   ├── system-improvement-protocol.md       self-update mechanism (opinionated)
-│   ├── voice.template.md                    writing voice scaffold (template)
-│   ├── manuscript-format.template.md        IMRAD + section conventions (template)
-│   ├── reply-format.template.md             reviewer reply conventions (template)
-│   ├── figure-format.template.md            plotting library + style (template)
-│   ├── code-format.template.md              project structure + naming (template)
-│   └── goal-spec.template.md                per-project endpoint definition (template)
-│
-├── setup/                   AI-assisted onboarding
-│   ├── SKILL.md             orchestrator: interview to populated files
-│   ├── lab-onboarding.html  self-contained HTML form
-│   └── prompts/             helper prompts the setup skill uses
-│
-├── shared/hooks/                   event-triggered Claude Code automation
-│   ├── inject-conventions.sh   UserPromptSubmit: route prompts to always-load conventions
-│   ├── announce-skills.sh      UserPromptSubmit: enforce the "Using:" declaration
-│   ├── refresh-state.sh        Stop: regenerate dashboard at session end
-│   ├── install.sh              one-step install into ~/.claude/
-│   └── README.md               hooks overview, install, customisation
-│
-└── tools/                   runnable code
-    ├── generate-state.js    dashboard data generator (Node.js)
-    ├── system-dashboard.html  self-contained dashboard viewer
-    ├── git-hooks/           git-layer hooks (pre-commit dashboard refresh)
-    └── README.md            how to run the dashboard
+|-- README.md                this file
+|-- AGENTS.md                master instruction file for every AI tool: routing, discovery rule, contracts
+|-- CLAUDE.md                pointer to AGENTS.md (Claude Code entry point)
+|-- .github/
+|   `-- copilot-instructions.md   pointer to AGENTS.md (GitHub Copilot entry point)
+|-- .gitattributes           keeps shell scripts and git hooks on LF line endings
+|-- LICENSE-DOCS             CC BY 4.0 for documentation
+|-- LICENSE-CODE             MIT for tooling code
+|
+|-- shared/                  lab-wide layer (committed)
+|   |-- skills/
+|   |   |-- simple/          one-job skills (analysis-planning, manuscript-writing, code-review, ...)
+|   |   `-- workflows/       multi-phase orchestrators (manuscript-pipeline, research-iterate, ...)
+|   |-- agents/              specialist sub-agent role files
+|   |   |-- lab-director.md
+|   |   |-- quantitative-scientist.md
+|   |   |-- science-writer.md
+|   |   |-- literature-extractor.md
+|   |   |-- extraction-validator.md
+|   |   |-- movement-ecologist.md      FESL stub
+|   |   |-- statistician.md            FESL stub
+|   |   `-- _domain-specialist.template.md
+|   |-- knowledge_base/      topic-organised wiki (SKILL.md, GLOBAL-CONCEPTS.template.md, _topic.template/)
+|   |-- conventions/         rules and protocols that skills load by reference
+|   |   |-- voice.md, manuscript-format.md, code-format.md, figure-format.md   FESL (partial)
+|   |   |-- research.md, iteration-workflow.md, research-quality-gates.md       opinionated
+|   |   |-- visual-review-protocol.md, readiness-assessment.md, system-improvement-protocol.md
+|   |   `-- *.template.md    scaffolds for unpopulated conventions
+|   `-- hooks/               optional Claude Code automation (inject-conventions, announce-skills, refresh-state, install)
+|
+|-- personal/                individual layer (gitignored except README and folder skeleton)
+|   |-- README.md            how personal files are discovered and layered
+|   `-- agents/ skills/ conventions/ knowledge_base/ hooks/
+|
+|-- setup/                   AI-assisted onboarding (SKILL.md, lab-onboarding.html, prompts/, onboarding-record.md)
+|
+`-- tools/                   runnable code
+    |-- generate-state.js    dashboard data generator (Node.js; scans shared/ only)
+    |-- system-dashboard.html
+    |-- git-hooks/pre-commit dashboard refresh on commit (POSIX sh)
+    `-- tracked-changes/     tracked-changes .docx tooling
 ```
 
 ---

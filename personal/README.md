@@ -12,7 +12,12 @@ personal/
   conventions/       personal additions to shared conventions (same filename = layered on top)
   knowledge_base/    personal topics
   hooks/             personal automation scripts
+  externals/         your external skill sets (skillsets.json, cloned sources, generated INDEX.md)
 ```
+
+## External skill sets
+
+To use skills from repos like obra/superpowers without copying them, list them in `personal/externals/skillsets.json` (format in `shared/externals/README.md`) and run `node tools/sync-skillsets.js`. Add `--positron` to make them appear in Positron Assistant too. Swap sets by editing the JSON and re-running.
 
 ## How the AI finds these files
 

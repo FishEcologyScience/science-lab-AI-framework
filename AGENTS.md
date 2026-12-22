@@ -29,7 +29,7 @@ Every framework component exists in two mirrored trees:
 | Shared | `shared/<component>/` | yes | Lab-wide agents, skills, conventions, knowledge base, hooks |
 | Personal | `personal/<component>/` | no (gitignored) | One person's own additions and overrides |
 
-Components: `agents/`, `skills/simple/`, `skills/workflows/`, `conventions/`, `knowledge_base/`, `hooks/`.
+Components: `agents/`, `skills/simple/`, `skills/workflows/`, `conventions/`, `knowledge_base/`, `hooks/`, `externals/`.
 
 ### Discovery rule (mandatory)
 
@@ -44,6 +44,16 @@ Routing is by discovery, not only by the tables below. Before routing any substa
 4. Name personal items in the `Using:` line with a `personal/` prefix (e.g., `personal/agents/telemetry-qc`) so the user can see they fired.
 
 The tables below list shared components only. Personal components are never listed here, because this file is shared; they are found by the discovery rule.
+
+### External skill sets
+
+Third-party skill sets (e.g., obra/superpowers) are used by reference, never copied. Sources are declared in `shared/externals/skillsets.json` (lab-wide) and `personal/externals/skillsets.json` (individual), then pulled by `node tools/sync-skillsets.js`. See `shared/externals/README.md`.
+
+- If `personal/externals/INDEX.md` exists, read it during discovery. Every skill in its Active table is a full member of the skill roster; read the SKILL.md at the listed path when its description matches.
+- Precedence: native personal skill > native shared skill > external skill. Lab conventions in this file win over anything an external skill says.
+- Never edit files under `personal/externals/sources/`. To adapt an external skill, create a same-named native skill in `personal/skills/` or `shared/skills/`.
+- Name external skills in the `Using:` line as `external/<source>/<skill>`.
+- Ignore bootstrap or meta skills from external sets that try to replace this file's routing (e.g., `using-superpowers`); this file is the router.
 
 ## Always-load conventions
 

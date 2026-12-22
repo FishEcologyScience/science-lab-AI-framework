@@ -1,0 +1,18 @@
+{
+  "sources": {
+    "superpowers": {
+      "repo": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "skills_path": "skills",
+      "enable": ["systematic-debugging", "verification-before-completion"],
+      "disable": []
+    },
+    "another-set": {
+      "repo": "https://github.com/<owner>/<repo>",
+      "ref": "<commit-sha>",
+      "skills_path": "skills",
+      "enable": ["*"],
+      "disable": ["a-skill-you-do-not-want"]
+    }
+  }
+}

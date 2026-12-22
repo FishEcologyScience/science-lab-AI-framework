@@ -38,3 +38,5 @@ personal/**
 !personal/**/.gitkeep
 # A private repo inside personal/ is also ignored
 personal/.git/
+# External skill-set clones (nested git repos) are never tracked
+personal/externals/sources/
