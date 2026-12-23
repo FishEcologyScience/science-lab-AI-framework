@@ -16,6 +16,8 @@ last_updated: 2026-05-25
 
 # Detection probability in camera-trap surveys
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > Template article for the topic-scaffold. Replace with the lab's own article. Below is a worked example for the placeholder topic "Camera-Trap Methods".
 
 ## Summary

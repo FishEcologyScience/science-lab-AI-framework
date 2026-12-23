@@ -1,5 +1,7 @@
 # Figure format template: Plotting and visualisation conventions
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > **This is a scaffold, not a finished file.** Copy it to `shared/conventions/figure-format.md` in your lab's working framework and fill in every `[adopter: ...]` slot. The worked examples use a running adopter scenario (a fictional terrestrial ecology lab using R + ggplot2 with the Okabe-Ito colourblind-safe palette). Delete the examples once you have written your own.
 
 This file is the render-time companion to `shared/conventions/manuscript-format.template.md`. Manuscript-format specifies how many figures, how they pair to results, and how legends are structured; this file specifies how each figure is actually rendered: tooling, palette, typography, panel labelling, scale bars, and export format.

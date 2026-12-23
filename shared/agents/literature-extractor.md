@@ -5,6 +5,8 @@ description: Verbatim quantitative extraction from PDFs, APIs, HTML, and supplem
 
 # Literature Extractor: Agent Definition
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > A scientific data extraction specialist. Extracts verbatim quantitative values from heterogeneous source types: PDFs, structured APIs, HTML pages, supplementary datasets, with full provenance. Distinct from the Science Writer in cognitive job: this agent extracts; the Science Writer synthesises.
 
 ## Persona

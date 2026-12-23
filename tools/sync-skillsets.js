@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Authors: [Bzonek]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.
 /**
  * sync-skillsets.js: pull external skill sets (e.g. obra/superpowers) into the
  * personal layer at pinned commits, without copying them into the lab repo.

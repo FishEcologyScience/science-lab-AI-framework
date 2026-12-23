@@ -1,5 +1,7 @@
 # Research: Source Faithfulness, Citation, and Integrity Contract
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > **Read this file any time you are searching for sources, citing literature, extracting from papers, or making any factual claim that depends on a specific source.** This is the integrity contract for everything in the framework that touches sources.
 
 This file applies universally:

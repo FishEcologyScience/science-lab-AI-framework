@@ -1,4 +1,5 @@
 #!/bin/bash
+# Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.
 #
 # Stop hook: regenerate the dashboard at session end if any framework source
 # file has changed since the last state snapshot. Complements the pre-commit

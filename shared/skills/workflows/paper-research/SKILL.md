@@ -7,6 +7,8 @@ cost: heavy
 
 # Paper Research Workflow
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 A structured workflow for converting analysis findings into a rich, verified reference document suitable for manuscript drafting. Designed for empirical scientists. Outputs a structured `.md` reference document organized by paper section, with sourced claims, confidence tags, and contradiction flags: ready to feed into any manuscript drafting context.
 
 ---

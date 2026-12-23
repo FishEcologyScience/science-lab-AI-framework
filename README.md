@@ -1,3 +1,6 @@
+
+*Authors: [Brownscombe], with additions by [Bzonek] tagged beside each. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 <p align="center">
   <img src="logo2.png" alt="Science Lab AI" width="280">
 </p>

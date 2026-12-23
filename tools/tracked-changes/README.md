@@ -1,5 +1,7 @@
 # tools/tracked-changes/
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 Two Python scripts that produce Word-compatible tracked-changes `.docx` files from inline markup in markdown. Used by the reviewer-reply workflows (`shared/skills/simple/reviewer-reply-drafting/`, `shared/skills/workflows/reviewer-reply-pipeline/`).
 
 ## Why these exist

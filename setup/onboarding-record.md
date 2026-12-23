@@ -1,5 +1,7 @@
 # Onboarding record
 
+*Authors: [Bzonek]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 Source: setup/lab-onboarding.html export, generated 2026-12-22 18:02.
 
 ## Answers received

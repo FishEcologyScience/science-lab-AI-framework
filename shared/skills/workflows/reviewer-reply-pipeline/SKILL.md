@@ -7,6 +7,8 @@ cost: heavy
 
 # Reviewer Reply Pipeline: Orchestrator
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 Lightweight workflow coordinator for the end-to-end reviewer-reply lifecycle. Chains two primary skills while keeping each independently usable.
 
 

@@ -1,5 +1,7 @@
 # shared/knowledge_base/
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 ## What this folder is for
 
 The knowledge base is the lab's accumulated thinking, organised by topic and held in Markdown files that an AI assistant can read, query, and update. Paper §3 frames it as the long-term memory layer: skills supply procedural knowledge ("how to plan an analysis"), agents supply role-specific judgement ("how a quantitative scientist would frame this"), and the knowledge base supplies the lab's *content* (what the lab has read, what it has decided, what it has concluded). All three layers are needed for the model to act as a real collaborator rather than a generic assistant.

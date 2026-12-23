@@ -1,5 +1,7 @@
 # System Improvement Protocol: Self-Update Mechanism
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 ## Purpose
 
 As the research-iterate loop runs, agents encounter system gaps: a missing knowledge base article, an unclear skill step, a routing error, a visualization rule that should be in the protocol, a quality gate that needs tightening. This protocol channels those observations into system updates without interrupting the analysis.

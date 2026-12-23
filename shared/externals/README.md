@@ -1,5 +1,7 @@
 # shared/externals/
 
+*Authors: [Bzonek]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 External skill sets (for example obra/superpowers) are used by reference, not copied. Each person pulls the sources they want into their personal layer at a pinned commit, so upstream updates stay available and sets can be mixed, matched, or swapped without touching lab files.
 
 ## Layers

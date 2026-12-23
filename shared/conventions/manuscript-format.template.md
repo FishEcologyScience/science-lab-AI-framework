@@ -1,5 +1,7 @@
 # Manuscript format template: Lab manuscript conventions
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > **This is a scaffold, not a finished file.** Copy it to `shared/conventions/manuscript-format.md` in your lab's working framework and fill in every `[adopter: ...]` slot. The worked examples use a running adopter scenario (a fictional terrestrial ecology lab targeting *Journal of Animal Ecology*, *Ecography*, and *Methods in Ecology and Evolution*). Delete the examples once you have written your own.
 
 A manuscript-format file encodes the conventions that operate ABOVE voice: section structure, citation density, length targets, figure/table conventions, and journal-specific defaults. Voice (`shared/conventions/voice.template.md`) handles sentence-level register; this file handles document-level architecture.

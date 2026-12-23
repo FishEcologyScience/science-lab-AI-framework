@@ -1,5 +1,7 @@
 # Voice inference from sample paragraphs
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 A prompt template invoked by `setup/SKILL.md` Phase 2. Used to infer voice rules from 2 to 3 sample paragraphs pasted by the adopter, then populate `shared/conventions/voice.md` from `shared/conventions/voice.template.md`.
 
 ## Inputs

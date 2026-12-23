@@ -1,5 +1,7 @@
 # shared/conventions/
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 ## What this folder is for
 
 Conventions are the always-load rules that shape every piece of work the lab's AI assistant produces. Paper §3 names them as the layer that makes outputs feel like the lab rather than the model: a manuscript drafted by the model reads in the lab's voice because the voice convention shaped the prose; a citation appears in the manuscript only because the research-integrity convention forced the assistant to verify it. The conventions are short, opinionated, and loaded at the top of every relevant task.

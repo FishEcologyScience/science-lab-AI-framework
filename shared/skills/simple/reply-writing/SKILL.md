@@ -7,6 +7,8 @@ cost: light
 
 # Reviewer Reply Writing: Daily Entry Point
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 A lightweight skill for ad-hoc reply drafting, refinement, and editing. Loads the lab's voice, reply-format, manuscript-format, research-integrity, and sentence conventions, then helps draft or edit reply text and matching manuscript inserts in markdown.
 
 This is the daily working skill for reply prose. It is the counterpart to `reviewer-reply-planning` and `reviewer-reply-drafting` (which run the full pipeline with parallel triage sub-agents, frozen plan, tracked-changes manuscript render). Use this skill when refining individual replies, drafting a single comment, or doing voice work on existing reply text.

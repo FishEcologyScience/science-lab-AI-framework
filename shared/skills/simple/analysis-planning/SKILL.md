@@ -7,6 +7,8 @@ cost: medium
 
 # Analysis Planning Skill
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 A structured approach to planning statistical analyses for scientific data. Parallel sub-agents research fundamentals, published precedents, and bias considerations, then merge into a justified analysis plan with diagnostics checklist and sensitivity design.
 
 

@@ -5,6 +5,8 @@ description: Onboards a new lab into the science-lab-AI-framework by interviewin
 
 # Lab onboarding: populating the science-lab-AI-framework for a new adopter
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > The headline adopter feature. Takes a freshly forked copy of `science-lab-AI-framework` and turns it into a lab-specific working framework by filling in every `[adopter: ...]` slot across `shared/conventions/`, seeding `shared/agents/` with domain specialists, and scaffolding the first three `shared/knowledge_base/` topics.
 
 ## When to trigger

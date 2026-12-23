@@ -1,5 +1,7 @@
 # Code format template: Project structure and coding conventions
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > **This is a scaffold, not a finished file.** Copy it to `shared/conventions/code-format.md` in your lab's working framework and fill in every `[adopter: ...]` slot. The worked examples use a running adopter scenario (a fictional terrestrial ecology lab using R + tidyverse for camera-trap, mark-recapture, and vegetation analyses). Delete the examples once you have written your own.
 
 This file specifies how analysis code is organised, named, versioned, documented, and tested. It is the substrate for every analysis the lab produces; the code-implementation and code-review skills rely on it.

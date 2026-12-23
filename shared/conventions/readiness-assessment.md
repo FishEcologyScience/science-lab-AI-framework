@@ -1,5 +1,7 @@
 # Readiness Assessment: Phase 0 System-Fitness Check
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 ## Purpose
 
 Before the iteration loop starts, Lab Director confirms that the system (knowledge base, agents, skills) has the expertise required for the project. Gaps are proposed as fills BEFORE Phase 1. This prevents the loop from running in circles on work the system is not equipped to do.

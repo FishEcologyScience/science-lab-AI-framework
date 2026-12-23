@@ -7,6 +7,8 @@ cost: light
 
 # Manuscript Writing: Daily Entry Point
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 A lightweight skill for ad-hoc manuscript writing. Loads the lab's voice, format, and research-integrity conventions, then helps draft, refine, or edit manuscript text in markdown.
 
 This is the daily working skill for manuscript prose. It is the counterpart to `shared/skills/workflows/paper-research/SKILL.md` (heavy, multi-phase, designed for "I have analysis results and want a paper from scratch"). Use this skill when you are already in the middle of writing and want help with a paragraph, a section, or a voice pass.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.
 """UserPromptSubmit hook: instruct Claude to declare which skills, agents,
 conventions, and KB articles are being used for each turn.
 

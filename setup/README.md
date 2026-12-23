@@ -1,5 +1,7 @@
 # setup/
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 ## What this folder is for
 
 Setup is the lab's on-ramp into the framework. Paper §3 argues that the value of a lab-specific AI assistant comes from lab-specific configuration: a generic voice convention, a generic agent roster, and an empty knowledge base produce generic outputs. Setup closes that gap by walking the lab through a structured interview that emits populated versions of the template files in `shared/conventions/`, draft domain-specialist agents in `shared/agents/`, and seeded topics in `shared/knowledge_base/`.

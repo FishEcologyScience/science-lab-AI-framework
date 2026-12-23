@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Authors: [Brownscombe], with additions by [Bzonek] tagged beside each. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.
 """UserPromptSubmit hook: inject Always-Load Contracts based on prompt keywords.
 
 Reads the user's prompt from stdin (as Claude Code passes it) and matches

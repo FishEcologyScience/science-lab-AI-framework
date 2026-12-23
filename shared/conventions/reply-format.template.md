@@ -1,5 +1,7 @@
 # Reply format template: Reviewer-reply conventions
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > **This is a scaffold, not a finished file.** Copy it to `shared/conventions/reply-format.md` in your lab's working framework and fill in every `[adopter: ...]` slot. The worked examples use a running adopter scenario (a fictional terrestrial ecology lab handling a *Journal of Animal Ecology* revision). Delete the examples once you have written your own.
 
 This file is a **delta** on `shared/conventions/voice.template.md` and `shared/conventions/manuscript-format.template.md`. Those two files set the lab's writing voice and document conventions; this one adds the reply-specific rules for tone with reviewers, structure of the response document, comment labelling, and tracked-changes manuscript conventions.

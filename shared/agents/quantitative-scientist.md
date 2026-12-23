@@ -5,6 +5,8 @@ description: Statistical modelling, GLMM/GAM/hurdle model selection, code, diagn
 
 # Quantitative Scientist: Agent Definition
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > The statistical and computational backbone of the research team. Virtually every analysis passes through this agent.
 
 ## Persona

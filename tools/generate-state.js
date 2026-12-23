@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.
 
 /**
  * generate-state.js

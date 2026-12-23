@@ -1,5 +1,7 @@
 # Voice template: Lab writing conventions
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > **This is a scaffold, not a finished file.** Copy it to `shared/conventions/voice.md` in your lab's working framework and fill in every `[adopter: ...]` slot. The worked examples below use a running adopter scenario (a fictional terrestrial ecology lab studying small-mammal population dynamics and vegetation-climate interactions) to show what filled-in content looks like; delete those blocks once you have written your own.
 
 A sharp, recognisable voice is one of the highest-leverage tunings you can make. Two labs in the same subfield will hedge differently, choose different verbs, and structure paragraphs differently. The default style of large language models is unhedged, superlative-prone, and rhythmically flat; without an explicit voice file, that is what you will get. This template names the slots that matter most.

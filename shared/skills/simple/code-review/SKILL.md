@@ -7,6 +7,8 @@ cost: medium
 
 # Code Review Skill (Hybrid)
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 Automated diagnostic execution followed by parallel reviewer sub-agents. Three-tier priority system (MUST FIX / SHOULD FIX / CONSIDER) with specific code suggestions.
 
 

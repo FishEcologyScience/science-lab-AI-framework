@@ -5,6 +5,8 @@ description: TEMPLATE for instantiating a domain-specialist sub-agent. Copy this
 
 # Domain Specialist: Template
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > **This is a scaffold, not an agent definition.** Copy this file to `shared/agents/<short-specialist-name>.md` (e.g., `shared/agents/small-mammal-ecologist.md`) and fill in every slot. Each lab will typically instantiate 1 to 4 domain specialists covering the subfields the lab actively works in. The Lab Director consults the keyword-to-specialist routing table in AGENTS.md to dispatch work to these specialists.
 >
 > The worked example below describes a fictional "Camera-Trap Wildlife Specialist" for a running adopter scenario (a terrestrial ecology lab studying small-mammal population dynamics and vegetation-climate interactions). Delete the example block once you have written your own.

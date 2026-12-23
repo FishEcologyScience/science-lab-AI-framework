@@ -1,5 +1,7 @@
 # shared/hooks/
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 Event-triggered automation scripts that complement the framework's skills. Where skills run on **intent** (the user asks the AI to do something), hooks run on **events** (a commit happens, a Claude session starts, a file is edited). They keep derived state in sync and enforce conventions without the scientist or the AI having to remember.
 
 ## What ships here

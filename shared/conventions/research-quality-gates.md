@@ -1,5 +1,7 @@
 # Research Quality Gates: Convergence Criteria for Publication-Ready Work
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 ## Purpose
 
 Defines the checklist the Lab Director evaluates each round of `shared/conventions/iteration-workflow.md` to decide whether work is publication-ready. Each project's goal spec (`.iterate/project-goal-spec.md`) selects which gates apply; waived gates must carry written justification.

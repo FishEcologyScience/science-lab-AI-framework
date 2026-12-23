@@ -7,6 +7,8 @@ cost: medium
 
 # Reviewer Reply: Planning Skill
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 Phase 0 of the reviewer-reply pipeline. Takes a manuscript and a reviewer comments document, produces a triaged plan with one entry per comment: classification, proposed manuscript edit, proposed reply text, and (for input-required comments) the user's chosen direction.
 
 

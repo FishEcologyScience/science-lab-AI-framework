@@ -1,5 +1,7 @@
 # tools/
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 ## What this folder is for
 
 Tools are the supporting utilities that surround the framework's text-based core. Paper §4 notes that even a fully text-defined framework benefits from a small amount of tooling for visibility (what is set up, what is missing) and orchestration (build artifacts, dashboards). This folder ships one such utility: a system-state dashboard generator that scans the framework, reports current state, and renders a browsable HTML view.

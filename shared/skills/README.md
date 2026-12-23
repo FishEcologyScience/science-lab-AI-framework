@@ -1,5 +1,7 @@
 # shared/skills/
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 ## What this folder is for
 
 The skills folder holds the executable instructions that an AI assistant loads when it takes on a substantive task. Each skill is a self-contained Markdown specification (a `SKILL.md`) plus optional reference files, describing how to plan, do, and check a piece of scientific work. Skills are the operational unit of the framework: paper §3 names them as the layer that turns a generic model into a lab-specific collaborator.

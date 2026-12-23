@@ -7,6 +7,8 @@ cost: heavy
 
 # Expert Review Skill
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 A comprehensive peer review simulation and manuscript revision system that applies expert feedback through inline markdown markup.
 
 

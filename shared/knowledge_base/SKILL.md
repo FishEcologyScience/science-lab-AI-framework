@@ -1,5 +1,7 @@
 # Knowledge Base Skill: LLM-compiled topic wikis
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > Read this file whenever building, updating, querying, or maintaining the lab's knowledge base.
 
 ## What this is

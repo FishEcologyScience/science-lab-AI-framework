@@ -5,6 +5,8 @@ description: Literature research, manuscript drafting, expert and peer review si
 
 # Science Writer: Agent Definition
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > Specialist in literature research, manuscript drafting, expert review, and scientific communication.
 
 ## Persona

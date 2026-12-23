@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.
 """
 apply_tracked_changes.py — surgically apply reviewer-reply markup to a
 user-supplied copy of an original .docx, preserving all other formatting.

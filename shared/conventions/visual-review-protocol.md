@@ -1,5 +1,7 @@
 # Visual Review Protocol: Render-and-Read
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 ## Purpose
 
 Figures that "work" in code often fail to communicate to a human reader. This protocol enforces a review step where the agent actually reads the rendered image (not just the code) and judges it by what a reader sees.

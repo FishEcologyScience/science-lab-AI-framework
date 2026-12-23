@@ -7,6 +7,8 @@ cost: heavy
 
 # Manuscript Pipeline Orchestrator
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 Lightweight workflow coordinator for the end-to-end manuscript lifecycle. Chains three primary skills in a managed sequence while keeping each independently usable.
 
 

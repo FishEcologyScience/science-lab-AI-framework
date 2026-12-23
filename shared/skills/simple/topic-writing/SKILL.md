@@ -7,6 +7,8 @@ cost: light
 
 # Topic Writing: Research Synthesis & General Science Writing
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 A structured skill for researching topics and producing polished written documents across formats. Covers everything from quick blog posts to comprehensive literature syntheses.
 
 ---

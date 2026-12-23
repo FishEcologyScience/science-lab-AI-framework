@@ -8,6 +8,8 @@ article_count: 0
 
 # Topic: <Topic name>
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > Replace this file with the lab's own topic index. The block below is a working template plus a worked example for the placeholder topic "Camera-Trap Methods". Delete the worked example once the lab's own articles are in place.
 
 ## Topic overview

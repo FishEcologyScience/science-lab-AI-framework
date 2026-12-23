@@ -1,5 +1,7 @@
 # Knowledge Base: Global Concept Map (template)
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > Domain taxonomy and cross-topic connections across all knowledge-base topics.
 > Replace placeholder content with the lab's own domains, topics, and bridges.
 > Last updated: YYYY-MM-DD.

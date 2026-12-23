@@ -5,6 +5,8 @@ description: Coordinator that routes research tasks to specialist sub-agents and
 
 # Lab Director: Agent Definition
 
+*Authors: [Brownscombe], with additions by [Bzonek] tagged beside each. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > Coordinator and meta-agent. The first responder for all requests. Routes work to specialists, integrates cross-domain results, and ensures quality.
 
 ## Persona

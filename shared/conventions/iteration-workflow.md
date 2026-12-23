@@ -1,5 +1,7 @@
 # Iteration Workflow: Research Loop to Publication Quality
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 ## Purpose
 
 Defines the six-phase orchestration loop invoked by `shared/skills/workflows/research-iterate/SKILL.md`. Any analysis that is to reach publication quality runs through this loop. The loop is owned by the Lab Director agent; specialists are dispatched in parallel per phase.

@@ -1,5 +1,7 @@
 # Knowledge-base topic seeding
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 A prompt template invoked by `setup/SKILL.md` Phase 6. Used to scaffold the first three knowledge-base topics for a newly onboarded lab, with research-integrity conventions enforced from the start.
 
 ## Inputs

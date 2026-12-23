@@ -1,5 +1,7 @@
 # shared/agents/
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 ## What this folder is for
 
 Agents are role-specific personas that an AI assistant adopts (or dispatches sub-agents into) when a task needs concentrated expertise rather than general competence. Paper §3 frames them as the layer where the lab's research-group structure becomes computational: a director who routes, specialists who deliver, and validators who check. The framework ships five core agents plus a template for adding domain specialists.

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.
 #
 # install.sh: wire the framework's Claude Code hooks into ~/.claude/.
 #

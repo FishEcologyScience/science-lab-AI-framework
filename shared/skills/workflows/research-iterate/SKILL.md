@@ -7,6 +7,8 @@ cost: heavy
 
 # Research Iterate Skill
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 A structured, multi-round orchestration loop that takes a research analysis from "first cut" to "publication ready" by running it through parallel specialist critique, explicit quality gates, and self-improvement feedback cycles.
 
 This skill is the operational implementation of `shared/conventions/iteration-workflow.md`. The Lab Director is the orchestrator; the skill is the sequence of steps the Lab Director follows.

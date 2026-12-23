@@ -1,5 +1,7 @@
 # personal/
 
+*Authors: [Bzonek]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 Your own agents, skills, conventions, knowledge-base topics, and hooks. Everything in this folder except this README and the `.gitkeep` placeholders is gitignored, so it never reaches the lab repo.
 
 The layout mirrors `shared/`:
@@ -30,9 +32,15 @@ Precedence:
 
 When a personal item is used, it appears in the AI's `**Using:**` line with a `personal/` prefix. If it never appears, check the frontmatter description.
 
-## Backing up
+## Backing up as a private repo
 
-Gitignored files are not versioned. To keep a history of your personal layer, make `personal/` its own private git repository (`git init` inside it, push to a private remote). The lab repo ignores it either way.
+Gitignored files are not versioned by the lab repo. To keep a history, make `personal/` its own private git repo. The lab repo ignores it, including its `.git` folder, so the two never conflict.
+
+1. Add `personal/.gitignore` that ignores the lab-owned files (`README.md`, `**/.gitkeep`) and rebuildable ones (`externals/sources/`, `externals/INDEX.md`, `externals/.positron-links.json`). Every file then belongs to exactly one repo.
+2. Run `git init` inside `personal/` and commit.
+3. In GitHub Desktop: File > Add local repository > choose `personal/`, then Publish as a private repo.
+
+To restore on a new machine: clone the lab repo, delete its `personal/` skeleton, clone your personal repo into `personal/`, run `git checkout -- personal` from the lab root to restore the skeleton files, then `node tools/sync-skillsets.js`.
 
 ## Promoting to shared
 

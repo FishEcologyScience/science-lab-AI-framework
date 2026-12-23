@@ -1,5 +1,7 @@
 # Code-format inference from a sample script
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 A prompt template invoked by `setup/SKILL.md` Phase 4. Used to infer code-format rules from a representative script the adopter provides, then populate `shared/conventions/code-format.md` from `shared/conventions/code-format.template.md`.
 
 ## Inputs

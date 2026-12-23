@@ -7,6 +7,8 @@ cost: medium
 
 # Reviewer Reply: Drafting Skill
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 Phase 4 of the reviewer-reply pipeline. Consumes a frozen plan from `shared/skills/simple/reviewer-reply-planning/SKILL.md`, produces the reviewer reply markdown and the manuscript markup, then renders both as .docx via `shared/skills/simple/manuscript-builder/SKILL.md`.
 
 

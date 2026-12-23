@@ -1,5 +1,7 @@
 # Voice: FESL writing conventions
 
+*Authors: [Bzonek], from a [Brownscombe] template. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 Generated from the lab-onboarding export on 2026-12-22. Sections marked [adopter: ...] are pending and will be completed in a later pass.
 
 ## 1. Register

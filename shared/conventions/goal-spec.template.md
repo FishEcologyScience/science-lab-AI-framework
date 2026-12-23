@@ -1,5 +1,7 @@
 # Goal-spec template: Per-project endpoint definition
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > **This is a scaffold, not a finished file.** Copy it to `.iterate/project-goal-spec.md` in each project directory and fill in every `[adopter: ...]` slot. The worked example uses a running adopter scenario (a fictional terrestrial ecology lab's small-mammal occupancy project). Delete the example block once you have written your own.
 
 Every `research-iterate` invocation produces a `project-goal-spec.md` in the project's `.iterate/` directory. This document is the loop's exit condition: the iteration terminates when all applicable acceptance criteria pass. It is read by the Lab Director in Phase 0 (drafted), Phase 4 (evaluated each round), and at loop termination.

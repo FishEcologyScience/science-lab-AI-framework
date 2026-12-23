@@ -1,5 +1,7 @@
 # AGENTS.md: Navigation and operating instructions
 
+*Authors: [Brownscombe], with additions by [Bzonek] tagged beside each. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 > **This file is the single source of truth for any AI instance using this framework** (Claude, Copilot, GPT, Gemini, Codex, Positron Assistant, or any other harness). Tool-specific entry files (`CLAUDE.md`, `.github/copilot-instructions.md`) only point here. Edit this file, not those.
 
 ## What this is

@@ -7,6 +7,8 @@ cost: light
 
 # Manuscript Builder Skill
 
+*Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.*
+
 This skill automates the conversion of markdown manuscripts into journal-ready Word documents (.docx files) with proper formatting, citation styles, and optional change tracking.
 
 

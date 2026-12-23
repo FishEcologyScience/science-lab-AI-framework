@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Authors: [Brownscombe]. Later additions carry their author's tag beside the paragraph; see shared/CONTRIBUTORS.md.
 """
 render_tracked_docx.py — Reviewer-reply renderer of record.
 
